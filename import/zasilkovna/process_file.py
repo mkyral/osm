@@ -60,10 +60,13 @@ def processOpeningHours(oh):
 
     times = {}
     for day in oh:
-        if type(oh['monday']) != str:
+        if type(oh[day]) != str:
             continue
-        #print(oh[day])
+
         time = oh[day].replace('–', '-')
+        if (time == ""):
+            continue
+
         if not time in times:
             times[time] = [day[0:2].capitalize()]
         else:
@@ -79,17 +82,18 @@ def processOpeningHours(oh):
         if len(times[time]) == 7:
             return (time)
 
-        ret = []
+        days = []
         for day in times[time]:
-            ret.append(day)
-        return ",".join(ret)+" "+times[time]
+            days.append(day)
+        if (",".join(days) == "Mo,Tu,We,Th,Fr"):
+            days = ["Mo-Fr"]
+        return ",".join(days)+" "+time
     else:
         ret = []
         for time in times.keys():
             ret.append(",".join(times[time])+" "+time)
         return "; ".join(ret)
 
-    #print(3)
     return ''
 
 def reporthook(count, block_size, total_size):
