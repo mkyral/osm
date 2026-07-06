@@ -39,7 +39,8 @@ __status__ = "Test"
 osm_precision = 7
 bbox = {'min': {'lat': 48.55, 'lon': 12.09}, 'max': {'lat': 51.06, 'lon': 18.87}}
 #import_file_url = "https://www.zasilkovna.cz/api/v4/9b18b74fdb70e8f9/branch.json" # API v4
-import_file_url = "https://pickup-point.api.packeta.com/v5/9b18b74fdb70e8f9/box.json" # API v5
+#import_file_url = "https://pickup-point.api.packeta.com/v5/9b18b74fdb70e8f9/box.json" # API v5
+import_file_url = "https://pickup-point.api.packeta.com/v5/9b18b74fdb70e8f9/box/json" # API v5 v2? 
 server_data_dir = 'POI-Importer-testing/datasets/Czech-Zasilkovna-Z-BOXy/data/'
 
 # where to store POI-Importer tiles
