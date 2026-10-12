@@ -159,7 +159,7 @@ try:
             props['operator'] = ('Zásilkovna' if record['country'] == "cz" else 'Packeta Slovakia')
             props['operator:wikidata'] = ('Q25454926' if record['country'] == "cz" else "Q102326776")
 
-            props['ref'] = record['id']
+            props['ref:packeta'] = record['id']
             props['postal_code'] = record['zip']
             props['wheelchair'] = record['wheelchairAccessible']
             props['website'] = record['url']
